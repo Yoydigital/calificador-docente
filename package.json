@@ -1,0 +1,39 @@
+{
+  "name": "calificador-docente",
+  "productName": "Calificador Docente",
+  "version": "26.2.0",
+  "description": "Calificación de rúbricas, listas de cotejo y escalas de rango",
+  "author": "José Manuel Carcuz",
+  "private": true,
+  "main": "escritorio.cjs",
+  "scripts": {
+    "test": "node --test verificar.cjs",
+    "preparar": "node preparar.cjs",
+    "portable": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "gt.vinculodigital.calificadordocente",
+    "asar": true,
+    "files": [
+      "escritorio.cjs",
+      "actualizaciones.cjs",
+      "configuracion.json",
+      "inicio.html",
+      "icono.ico",
+      "boton.cjs"
+    ],
+    "win": {
+      "icon": "icono.ico",
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "CalificadorDocente.exe"
+    }
+  }
+}
